@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://b3e5mrwgik40y"]
+
+[ext_resource type="Script" uid="uid://birk0ivck7bb" path="res://Flock.cs" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dht62tkwoki23" path="res://Boid.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://be3txngwh2yqm" path="res://target.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://duqchfljjdsdo" path="res://GameUI.cs" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bs3wah5dxboxv" path="res://StarBackround.png" id="5_lquwl"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0xm2m")
+BoidScene = ExtResource("2_0xm2m")
+
+[node name="StarBackround" type="Sprite2D" parent="."]
+position = Vector2(800, 450)
+texture = ExtResource("5_lquwl")
+
+[node name="Target" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(795, 471)
+
+[node name="GameUI" type="CanvasLayer" parent="." node_paths=PackedStringArray("TimerLabel", "TargetRef", "RestartButton")]
+script = ExtResource("4_1bvp3")
+TimerLabel = NodePath("Label")
+TargetRef = NodePath("../Target")
+RestartButton = NodePath("Button")
+
+[node name="Label" type="Label" parent="GameUI"]
+offset_left = 591.0
+offset_top = 31.0
+offset_right = 983.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 80
+text = "Time: 0.00"
+
+[node name="Button" type="Button" parent="GameUI"]
+visible = false
+offset_left = 632.0
+offset_top = 570.0
+offset_right = 740.0
+offset_bottom = 606.0
+scale = Vector2(3.60886, 7.45624)
+theme_override_font_sizes/font_size = 20
+text = "Try Again?"
