@@ -17,3 +17,5 @@ There are also a few bonus forces I implemented
 
 You play as The Guy (The little Cat Circle) and try to avoid the Steven Ships (The Triangles with faces on them)
 You try to survive as long as you can!
+
+Boids help with this experience as it makes the things chasing you more lifelike, and you can move in between them if you understand thier movement and read them just right
